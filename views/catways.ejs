@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des catways</title>
+    <link rel="stylesheet" href="/css/catways.css">
+</head>
+<body>
+    <h1>Liste des catways</h1>
+
+    <a href="/dashboard">Retour au tableau de bord</a>
+
+    <% if (catways.length === 0) { %>
+        <p>Aucun catway enregistré</p>
+    <% } else { %>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Numéro</th>
+                        <th>Type</th>
+                        <th>État</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% catways.forEach(catway => { %>
+                        <tr>
+                            <td><%= catway._id %></td>
+                            <td><%= catway.catwayNumber %></td>
+                            <td><%= catway.type === 'short' ? 'Court' : 'Long' %></td>
+                            <td><%= catway.catwayState %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</body>
+</html>

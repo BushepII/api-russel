@@ -40,3 +40,9 @@ exports.deleteReservation = async (idCatway, idReservation) => {
         catway: idCatway
     });
 }
+
+exports.getReservations = async () => {
+    return await Reservation.find()
+        .populate('catway', 'catwayNumber')
+        .sort({ checkIn: 1 });
+}

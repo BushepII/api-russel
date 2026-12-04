@@ -1,4 +1,5 @@
 const catwayService = require('../../services/catwayService');
+const reservationService = require('../../services/reservationService');
 
 exports.getHome = (req, res) => {
     res.render('index', {
@@ -33,6 +34,21 @@ exports.getCatways = async (req, res) => {
         return res.render('catways', {
             title: 'Liste des catways',
             catways
+        });
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).send('Internal server error');
+    }
+}
+
+exports.getReservations = async (req, res) => {
+    try {
+        const reservations = await reservationService.getReservations();
+
+        return res.render('reservations', {
+            title: 'Liste des reservations',
+            reservations
         });
     } catch (error) {
         console.error(error);

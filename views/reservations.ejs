@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des reservations</title>
+    <link rel="stylesheet" href="/css/tables.css">
+</head>
+<body>
+    <h1>Liste des réservations</h1>
+
+    <a href="/dashboard">Retour au tableau de bord</a>
+
+    <% if (reservations.length === 0) { %>
+        <p>Aucune réservation enregistrée</p>
+    <% } else { %>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ID catway</th>
+                        <th>Numéro de catway</th>
+                        <th>Client</th>
+                        <th>Bateau</th>
+                        <th>Date de début</th>
+                        <th>Date de fin</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% reservations.forEach(reservation => { %>
+                        <tr>
+                            <td><%= reservation._id %></td>
+                            <td><%= reservation.catway._id %></td>
+                            <td><%= reservation.catway?.catwayNumber ?? 'Supprimé' %></td>
+                            <td><%= reservation.clientName %></td>
+                            <td><%= reservation.boatName %></td>
+                            <td><%= new Date(reservation.checkIn).toLocaleDateString('fr-FR', { timeZone: 'UTC' }) %></td>
+                            <td><%= new Date(reservation.checkOut).toLocaleDateString('fr-FR', { timeZone: 'UTC' }) %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</body>
+</html>

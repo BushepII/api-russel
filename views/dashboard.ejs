@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panneau de contrôle</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <section class="card">
+        <h1>Utilisateurs</h1>
+        <section>
+            <h2>Ajouter un utilisateur</h2>
+            <form id="userForm">
+                <div>
+                    <label for="userName">Nom :</label>
+                    <input type="text" id="userName" name="userName" required>
+                </div>
+
+                <div>
+                    <label for="userMail">Email :</label>
+                    <input type="text" id="userMail" name="userMail" required>
+                </div>
+
+                <div>
+                    <label for="userPassword">Mot de passe :</label>
+                    <input type="password" id="userPassword" name="userPassword" required>
+                </div>
+
+                <button type="submit">Créer</button>
+            </form>
+
+            <p id="userMessage" role="status"></p>
+        </section>
+
+        <section>
+            <h2>Modifier un utilisateur</h2>
+            <form id="updateUserForm">
+
+                <div>
+                    <label for="updateUserID">ID :</label>
+                    <input type="text" id="updateUserID" name="userID" required>
+                </div>
+
+
+                <div>
+                    <label for="updateUserName">Nom :</label>
+                    <input type="text" id="updateUserName" name="userName">
+                </div>
+
+                <div>
+                    <label for="updateUserMail">Email :</label>
+                    <input type="text" id="updateUserMail" name="userMail">
+                </div>
+
+                <button type="submit">Modifier</button>
+            </form>
+
+            <p id="updateUserMessage" role="status"></p>
+        </section>
+
+        <section>
+            <h2>Supprimer un utilisateur</h2>
+            <form id="deleteUserForm">
+
+                <div>
+                    <label for="deleteUserID">ID :</label>
+                    <input type="text" id="deleteUserID" name="userID" required>
+                </div>
+
+                <button type="submit">Supprimer</button>
+            </form>
+
+            <p id="deleteUserMessage" role="status"></p>
+        </section>
+    </section>
+
+    <section class="card">
+        <h1>Catways</h1>
+
+        <section>
+            <h2>AJouter un catway</h2>
+            <form id="catwayForm">
+                <div>
+                    <label for="catwayNumber">Numéro :</label>
+                    <input type="number" id="catwayNumber" min="1" name="catwayNumber" required>
+                </div>
+
+                <div>
+                    <label for="Type">Type :</label>
+                    <select name="type" id="type" required>
+                        <option value="short">Court</option>
+                        <option value="long">Long</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="catwayState">État :</label>
+                    <input type="text" id="catwayState" name="catwayState" required>
+                </div>
+
+                <button type="submit">Créer</button>
+            </form>
+
+            <p id="catwayMessage" role="status"></p>
+        </section>
+
+        <section>
+            <h2>Modifier un catway</h2>
+            <form id="updateCatwayForm">
+                <div>
+                    <label for="updateCatwayID">ID du catway :</label>
+                    <input type="text" id="updateCatwayID" name="catwayID" required>
+                </div>
+
+                <div>
+                    <label for="updateCatwayNumber">Numéro :</label>
+                    <input type="number" id="updateCatwayNumber" min="1" name="catwayNumber">
+                </div>
+
+                <div>
+                    <label for="updateType">Type :</label>
+                    <select name="type" id="updateType">
+                        <option value="">Ne pas modifier</option>
+                        <option value="short">Court</option>
+                        <option value="long">Long</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="updateCatwayState">État :</label>
+                    <input type="text" id="updateCatwayState" name="catwayState">
+                </div>
+
+                <button type="submit">Modifier</button>
+            </form>
+
+            <p id="updateCatwayMessage" role="status"></p>
+        </section>
+
+        <section>
+            <h2>Supprimer un catway</h2>
+            <form id="deleteCatwayForm">
+                <div>
+                    <label for="deleteCatwayID">ID du catway :</label>
+                    <input type="text" id="deleteCatwayID" name="catwayID" required>
+                </div>
+
+                <button type="submit">Supprimer</button>
+            </form>
+
+            <p id="deleteCatwayMessage" role="status"></p>
+        </section>
+
+        <section>
+            <h2>Consulter un catway</h2>
+
+            <form id="getCatwayForm">
+                <div>
+                    <label for="getCatwayID">ID du catway :</label>
+                    <input type="text" id="getCatwayID" required>
+                </div>
+
+                <button type="submit">Rechercher</button>
+            </form>
+
+            <p id="getCatwayMessage" role="status"></p>
+
+            <div id="catwayDetails" class="details" hidden>
+                <h3>Détails du catway</h3>
+
+                <p>Numéro : <span id="getCatwayNumber"></span></p>
+                <p>Type : <span id="getCatwayType"></span></p>
+                <p>État : <span id="getCatwayState"></span></p>
+            </div>
+        </section>
+    </section>
+
+    <section class="card">
+        <h1>Réservations</h1>
+
+        <section>
+            <h2>Effectuer une réservation</h2>
+            <form id="postReservationForm">
+                <div>
+                    <label for="reservationCatwayID">ID du catway :</label>
+                    <input type="text" id="reservationCatwayID" name="catwayID" required>
+                </div>
+
+                <div>
+                    <label for="nameReservation">Nom du client :</label>
+                    <input type="text" id="nameReservation" name="nameReservation" required>
+                </div>
+
+                <div>
+                    <label for="nameBoatReservation">Nom du bateau :</label>
+                    <input type="text" id="nameBoatReservation" name="nameBoatReservation" required>
+                </div>
+
+                <div>
+                    <label for="checkinReservation">Date de début :</label>
+                    <input type="date" id="checkinReservation" name="checkinReservation" required>
+                </div>
+
+                <div>
+                    <label for="checkoutReservation">Date de fin :</label>
+                    <input type="date" id="checkoutReservation" name="checkoutReservation" required>
+                </div>
+
+                <button type="submit">Ajouter</button>
+            </form>
+
+            <p id="postReservationMessage" role="status"></p>
+        </section>
+        
+        <section>
+            <h2>Supprimer une réservation</h2>
+            <form id="deleteReservationForm">
+                <div>
+                    <label for="deleteReservationCatwayID">ID du catway :</label>
+                    <input type="text" id="deleteReservationCatwayID" name="deleteReservationCatwayID" required>
+                </div>
+
+                <div>
+                    <label for="deleteReservationID">ID de la réservation :</label>
+                    <input type="text" id="deleteReservationID" name="deleteReservationID" required>
+                </div>
+
+                <button type="submit">Supprimer</button>
+            </form>
+
+            <p id="deleteReservationMessage" role="status"></p>
+        </section>
+
+        <section>
+            <h2>Consulter une réservation</h2>
+
+            <form id="getReservationForm">
+                <div>
+                    <label for="getReservationCatwayID">ID du catway :</label>
+                    <input type="text" id="getReservationCatwayID" required>
+                </div>
+
+                <div>
+                    <label for="getReservationID">ID de la réservation :</label>
+                    <input type="text" id="getReservationID" required>
+                </div>
+
+                <button type="submit">Rechercher</button>
+            </form>
+
+            <p id="getReservationMessage" role="status"></p>
+
+            <div id="reservationDetails" class="details" hidden>
+                <h3>Détails de la réservation</h3>
+
+                <p>Client : <span id="reservationClient"></span></p>
+                <p>Bateau : <span id="reservationBoat"></span></p>
+                <p>Date de début : <span id="reservationCheckIn"></span></p>
+                <p>Date de fin : <span id="reservationCheckOut"></span></p>
+            </div>
+        </section>
+    </section>
+
+    <button id="logoutButton">Se déconnecter</button>
+
+    <script src="/js/dashboard/dashboard.js"></script>
+    <script src="/js/dashboard/user.js"></script>
+    <script src="/js/dashboard/catway.js"></script>
+    <script src="/js/dashboard/reservation.js"></script>
+</body>
+</html>

@@ -39,14 +39,13 @@ exports.postReservation = async (req, res) => {
             });
         }
 
-        const start = new Date(parseFrenchDate(checkIn));
-        const end = new Date(parseFrenchDate(checkOut));
+        const start = parseFrenchDate(checkIn);
+        const end = parseFrenchDate(checkOut);
 
         if (
             typeof clientName !== 'string' || !clientName.trim() ||
             typeof boatName !== 'string' || !boatName.trim() ||
-            !checkIn || !checkOut ||
-            !Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || start >= end
+            !start || !end || start >= end
         ) {
             return res.status(400).json({
                 message: 'Invalid reservation data'

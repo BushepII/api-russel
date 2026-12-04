@@ -3,6 +3,7 @@ require('dotenv').config({path: './env/.env'});
 const express = require('express');
 const path = require('path');
 const mongoose = require("mongoose");
+const cookieParser = require('cookie-parser');
 
 const apiUserRouter = require("./routes/apiRoutes/userRoute");
 const apiAuthRouter = require("./routes/apiRoutes/authRoute");
@@ -14,6 +15,7 @@ const homeRouter = require('./routes/viewRoutes/viewRoutes');
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 
 if (!process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET is not defined');

@@ -26,7 +26,7 @@ form.addEventListener('submit', async (event) => {
             return;
         }
 
-        sessionStorage.setItem('token', data.token);
+        window.location.href = '/dashboard';
 
         message.textContent = 'Login successful';
         message.style.color = 'green';

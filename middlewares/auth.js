@@ -4,18 +4,18 @@ exports.verifyToken = (req, res, next) => {
     try {
         const authorization = req.headers.authorization;
 
-        if (!authorization) {
-            return res.status(401).json({
-                message: 'Authentication required'
-            });
-        }
+        let token = req.cookies?.token;
 
-        const [scheme, token] = authorization.split(' ');
+        if (authorization) {
+            const [scheme, bearerToken] = authorization.split(' ');
 
-        if (scheme !== 'Bearer' || !token) {
-            return res.status(401).json({
-                message: 'Invalid authorization format'
-            });
+            if (scheme !== 'Bearer' || !bearerToken) {
+                return res.status(401).json({
+                    message: 'Invalid authorization format'
+                });
+            }
+
+            token = bearerToken;
         }
 
         const decoded = jwt.verify(
@@ -31,5 +31,27 @@ exports.verifyToken = (req, res, next) => {
         return res.status(401).json({
             message: 'Invalid or expired token'
         });
+    }
+}
+
+exports.verifyPageToken = (req, res, next) => {
+    const token = req.cookies?.token;
+
+    if (!token) {
+        return res.redirect('/');
+    }
+
+    try {
+        const decoded = jwt.verify(
+            token,
+            process.env.JWT_SECRET,
+            { algorithms: ['HS256']
+        });
+
+        req.userId = decoded.userId;
+        next();
+    } catch (error) {
+        res.clearCookie('token');
+        return res.redirect('/');
     }
 }

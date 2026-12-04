@@ -1,16 +1,20 @@
 const mongoose = require('mongoose');
 const userService = require('../../services/userService');
 
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 exports.addUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
         if (
             typeof name !== 'string' || !name.trim() ||
-            typeof email !== 'string' || !email.trim() ||
+            typeof email !== 'string' || !emailRegex.test(email.trim()) ||
             typeof password !== 'string' || password.length < 8
         ) {
-            return res.status(400).send('Invalid registration data');
+            return res.status(400).json({
+                message: 'Invalid registration data'
+            });
         }
 
         const user = await userService.createUser(name.trim(), email.trim().toLowerCase(), password);
@@ -44,10 +48,22 @@ exports.updateUser = async (req, res) => {
         const data = {}
 
         if (name !== undefined) {
+            if (typeof name !== 'string' || !name.trim()) {
+                return res.status(400).json({
+                    message: 'Invalid name'
+                });
+            }
+
             data.name = name.trim();
         }
 
         if (email !== undefined) {
+            if (typeof email !== 'string' || !emailRegex.test(email.trim())) {
+                return res.status(400).json({
+                    message: 'Invalid email address'
+                });
+            }
+            
             data.email = email.trim().toLowerCase();
         }
 

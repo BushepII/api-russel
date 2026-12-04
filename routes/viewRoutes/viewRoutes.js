@@ -8,5 +8,6 @@ router.get('/', viewController.getHome);
 router.get('/dashboard', authMiddleware.verifyPageToken, viewController.getDashboard);
 router.post('/logout', viewController.logOut);
 router.get('/dashboard/catways', authMiddleware.verifyPageToken, viewController.getCatways);
+router.get('/dashboard/reservations', authMiddleware.verifyPageToken, viewController.getReservations);
 
 module.exports = router;

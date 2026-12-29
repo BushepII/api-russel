@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const catwayService = require('../../services/catwayService');
 const reservationService = require('../../services/reservationService');
 
@@ -49,6 +50,31 @@ exports.getReservations = async (req, res) => {
         return res.render('reservations', {
             title: 'Liste des reservations',
             reservations
+        });
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).send('Internal server error');
+    }
+}
+
+exports.getCatway = async (req,res) => {
+    try {
+        const { id } = req.params;
+
+        if (!mongoose.isObjectIdOrHexString(id)) {
+            return res.status(400).send('Invalid catway ID');
+        }
+
+        const catway = await catwayService.getCatway(id);
+
+        if (!catway) {
+            return res.status(400).send('Catway not found');
+        }
+
+        return res.render('catways', {
+            title: 'Détails du catway',
+            catways: [catway]
         });
     } catch (error) {
         console.error(error);

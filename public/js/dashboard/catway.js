@@ -136,35 +136,10 @@ deleteCatwayForm.addEventListener('submit', async (event) => {
     }
 });
 
-getCatwayForm.addEventListener('submit', async (event) => {
+getCatwayForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const catwayID = document.getElementById('getCatwayID').value.trim();
 
-    catwayDetails.hidden = true;
-    getCatwayMessage.textContent = '';
-
-    try {
-        const response = await fetch(`/api/catways/${catwayID}`, {
-            method: 'GET'
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            getCatwayMessage.textContent = data.message;
-            return;
-        }
-
-        const catway = data.catway;
-
-        document.getElementById('getCatwayNumber').textContent = catway.catwayNumber;
-        document.getElementById('getCatwayType').textContent = catway.type;
-        document.getElementById('getCatwayState').textContent = catway.catwayState;
-    
-        catwayDetails.hidden = false;
-    } catch (error) {
-        console.error(error);
-        getCatwayMessage.textContent = 'Un problème est survenu';
-    }
+    window.location.href = `/dashboard/catways/${encodeURIComponent(catwayID)}`;
 });

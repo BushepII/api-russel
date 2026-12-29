@@ -71,37 +71,11 @@ deleteReservationForm.addEventListener('submit', async (event) => {
     }
 });
 
-getReservationForm.addEventListener('submit', async (event) => {
+getReservationForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const catwayID = document.getElementById('getReservationCatwayID').value.trim();
     const reservationID = document.getElementById('getReservationID').value.trim();
 
-    reservationDetails.hidden = true;
-    getReservationMessage.textContent = '';
-
-    try {
-        const response = await fetch(`/api/catways/${catwayID}/reservations/${reservationID}`, {
-            method: 'GET'
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            getReservationMessage.textContent = data.message;
-            return;
-        }
-
-        const reservation = data.reservation;
-
-        document.getElementById('reservationClient').textContent = reservation.clientName;
-        document.getElementById('reservationBoat').textContent = reservation.boatName;
-        document.getElementById('reservationCheckIn').textContent = new Date(reservation.checkIn).toLocaleDateString('fr-FR', {timeZone: 'UTC' });
-        document.getElementById('reservationCheckOut').textContent = new Date(reservation.checkOut).toLocaleDateString('fr-FR', {timeZone: 'UTC' });
-    
-        reservationDetails.hidden = false;
-    } catch (error) {
-        console.error(error);
-        getReservationMessage.textContent = 'Un problème est survenu';
-    }
+    window.location.href = `/dashboard/catways/${encodeURIComponent(catwayID)}/reservations/${encodeURIComponent(reservationID)}`;
 });

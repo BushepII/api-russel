@@ -10,5 +10,6 @@ router.post('/logout', viewController.logOut);
 router.get('/dashboard/catways', authMiddleware.verifyPageToken, viewController.getCatways);
 router.get('/dashboard/catways/:id', authMiddleware.verifyPageToken, viewController.getCatway);
 router.get('/dashboard/reservations', authMiddleware.verifyPageToken, viewController.getReservations);
+router.get('/dashboard/catways/:id/reservations/:idReservation', authMiddleware.verifyPageToken, viewController.getReservation);
 
 module.exports = router;

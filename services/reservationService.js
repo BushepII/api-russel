@@ -24,14 +24,15 @@ exports.createReservation = async (data) => {
 }
 
 exports.getAllReservations = async (catwayId) => {
-    return await Reservation.find({ catway: catwayId });
+    return await Reservation.find({ catway: catwayId })
+    .populate('catway', 'catwayNumber');
 }
 
 exports.getReservation = async (idCatway, idReservation) => {
     return await Reservation.findOne({
         _id: idReservation,
         catway: idCatway
-    });
+    }).populate('catway', 'catwayNumber');
 }
 
 exports.deleteReservation = async (idCatway, idReservation) => {
